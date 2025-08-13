@@ -1,6 +1,8 @@
-import Image, { type ImageProps } from "next/image";
 import { Button } from "@repo/ui/button";
+import Image, { type ImageProps } from "next/image";
 import styles from "./page.module.css";
+
+import { prisma } from "@repo/db/client";
 
 type Props = Omit<ImageProps, "src"> & {
   srcLight: string;
@@ -9,6 +11,8 @@ type Props = Omit<ImageProps, "src"> & {
 
 const ThemeImage = (props: Props) => {
   const { srcLight, srcDark, ...rest } = props;
+
+  const user = prisma.user.findFirst({});
 
   return (
     <>
